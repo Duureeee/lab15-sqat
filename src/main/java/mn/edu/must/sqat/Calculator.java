@@ -18,19 +18,27 @@ public final class Calculator {
         return a - b;
     }
 
-    /** Хоёр тооны үржвэр. */
+    /**
+     * Хоёр тооны үржвэр.
+     *
+     * @throws ArithmeticException үр дүн int-ийн мужаас хэтэрвэл (чимээгүй overflow-оос сэргийлнэ)
+     */
     public int multiply(int a, int b) {
-        return a * b;
+        return Math.multiplyExact(a, b);
     }
 
     /**
-     * Бүхэл хуваалт.
+     * Бүхэл хуваалт. Үр дүн 0 руу таслагдана (Java-ийн {@code /}): divide(7, 2) = 3, divide(-7, 2) = -3.
      *
      * @throws IllegalArgumentException b == 0 үед
+     * @throws ArithmeticException Integer.MIN_VALUE / -1 нь int-ийн мужаас хэтэрдэг тул
      */
     public int divide(int a, int b) {
         if (b == 0) {
             throw new IllegalArgumentException("0-д хуваах боломжгүй");
+        }
+        if (a == Integer.MIN_VALUE && b == -1) {
+            throw new ArithmeticException("int overflow: Integer.MIN_VALUE / -1");
         }
         return a / b;
     }
